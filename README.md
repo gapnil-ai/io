@@ -100,9 +100,9 @@ AgentV 是跑在 Gapnil 上的导演台。引擎快了，才敢让你先搭出�
 
 ### 一次设定，全剧不跑偏
 
-<a href="https://poping.art/agentv"><img src="agentv/shot-10.jpg" width="100%" alt="一个角色的整套资产包"></a>
+<a href="https://poping.art/agentv"><img src="agentv/echo-breakdown.jpg" width="100%" alt="一个角色的整套资产包"></a>
 
-<a href="https://poping.art/agentv"><img src="agentv/shot-11.jpg" width="100%" alt="同一张脸的六种情绪"></a>
+<a href="https://poping.art/agentv"><img src="agentv/echo-expressions.jpg" width="100%" alt="同一张脸的六种情绪"></a>
 
 ## Gapnil Token 平台：同一台引擎，也开放给你的代码
 
