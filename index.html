@@ -97,6 +97,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
 .pts{list-style:none;padding:0;margin:0}
 .pts li{padding:22px 0;border-top:1px solid var(--line)}.pts li:last-child{border-bottom:1px solid var(--line)}
 .pts b{font-family:Smiley;font-size:24px;font-weight:400;display:block}.pts span{color:var(--mute);font-size:15px}
+.film{margin-top:64px}.film video{width:100%;display:block;aspect-ratio:16/9;background:#000;border:1px solid var(--line)}.film .fh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px;flex-wrap:wrap}.film h3{font-size:30px;line-height:1.2;margin:0}
 .real{margin-top:70px;display:grid;grid-template-columns:1fr 1.5fr;gap:44px;align-items:center}
 @media(max-width:900px){.real{grid-template-columns:1fr}}
 .real video{width:100%;display:block;border:1px solid var(--line)}
@@ -359,6 +360,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mute);fo
     <div class="r"><div><x-e>See changes right away</x-e><x-z>改完马上看到</x-z></div><div><x-e>A 33B-parameter model takes minutes on one card</x-e><x-z>330 亿参数模型，单卡要分钟级</x-z></div><div><x-e><b>Gapnil inference optimization</b>　a clip in about 5 s</x-e><x-z><b>Gapnil 推理优化</b>　约 5 秒出片</x-z></div></div>
     <div class="r"><div><x-e>A whole season in one click</x-e><x-z>一键出整季</x-z></div><div><x-e>Multi-agent work uses about 15× the tokens</x-e><x-z>多智能体 Token 消耗约 15×</x-z></div><div><x-e><b>Telos runtime</b>　session cost −92.3%</x-e><x-z><b>Telos 运行时</b>　会话成本 −92.3%</x-z></div></div>
     <div class="r"><div><x-e>Affordable to shoot</x-e><x-z>拍得起</x-z></div><div><x-e>Hosted APIs charge $0.05–0.52 a clip</x-e><x-z>托管 API 一条 $0.05–0.52</x-z></div><div><x-e><b>EryFlow full stack</b>　¥0.02–0.03 (estimate)</x-e><x-z><b>EryFlow 全栈</b>　¥0.02–0.03（估算）</x-z></div></div>
+  </div>
+  <div class="film rv">
+    <div class="fh"><h3><x-e>Into the Black Hole</x-e><x-z>《冲向黑洞》</x-z></h3><span class="mono mute"><x-e>Short film · 1 min 50 s · Made with AgentV</x-e><x-z>短片 · 1 分 50 秒 · AgentV 制作</x-z></span></div>
+    <div class="br"><video controls playsinline preload="none" poster="media/blackhole.jpg"><source src="media/blackhole-720.mp4" media="(max-width:720px)" type="video/mp4"><source src="media/blackhole.mp4" type="video/mp4"></video></div>
   </div>
 </section>
 
