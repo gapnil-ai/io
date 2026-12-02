@@ -48,6 +48,7 @@ dialog.ct::backdrop{background:#000b;backdrop-filter:blur(4px)}
 .ct .qr img{width:100%;max-width:190px;height:190px;object-fit:contain;background:#fff;display:block}
 .ct .qr b{font-size:16px}.ct .qr span{color:var(--mute);font-size:12.5px}.ct .qr a{color:var(--ac);font-size:13.5px}
 @media(max-width:480px){.ct .qr{grid-template-columns:1fr}}
+.ct .em{margin-top:14px;border:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ct .em b{font-size:16px}.ct .em a{color:var(--ac);font-size:15px;word-break:break-all}
 .btn.p{background:var(--ac);color:#07090a}.btn.g{border:1px solid #ffffff44;color:var(--fg);backdrop-filter:blur(6px)}
 /* corner brackets motif */
 .br{position:relative}
@@ -480,11 +481,12 @@ footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mute);fo
 <dialog class="ct" id="ct" aria-labelledby="ctt">
   <button class="x" id="ctx" aria-label="Close">×</button>
   <h3 id="ctt"><x-e>Get in touch</x-e><x-z>联系我们</x-z></h3>
-  <p><x-e>To try AgentV or Gapnil, reach us on WeChat or Feishu and we will set you up.</x-e><x-z>想体验 AgentV 或 Gapnil，加微信或飞书联系我们，我们来帮你开通。</x-z></p>
+  <p><x-e>To try AgentV or Gapnil, reach us on WeChat, Feishu or email and we will set you up.</x-e><x-z>想体验 AgentV 或 Gapnil，通过微信、飞书或邮件联系我们，我们来帮你开通。</x-z></p>
   <div class="qr">
     <div><b><x-e>WeChat</x-e><x-z>微信</x-z></b><img src="assets/contact-wechat.png" loading="lazy" alt="WeChat contact QR code"><span><x-e>Scan with WeChat, or long-press the image inside WeChat</x-e><x-z>微信扫一扫，或在微信里长按识别</x-z></span></div>
     <div><b><x-e>Feishu</x-e><x-z>飞书</x-z></b><img src="assets/contact-feishu.png" loading="lazy" alt="Feishu contact QR code"><a href="https://www.feishu.cn/invitation/page/add_contact/?token=ee6v657d-5dde-40a6-8e20-6a61b3cf5b35&amp;unique_id=zNQHCLW8co9zoshT39cY6A==" target="_blank" rel="noopener"><x-e>Open in Feishu →</x-e><x-z>在飞书中添加 →</x-z></a></div>
   </div>
+  <div class="em"><b><x-e>Email</x-e><x-z>邮箱</x-z></b><a href="mailto:georgewang2011@163.com">georgewang2011@163.com</a></div>
 </dialog>
 
 <script>
