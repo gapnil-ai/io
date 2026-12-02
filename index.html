@@ -39,6 +39,15 @@ nav .r a.lang{color:var(--ac);border:1.5px solid var(--ac);padding:5px 14px;bord
 .hl{display:inline-block;margin-top:14px;font-size:14px;color:#c9d2cc;border-bottom:1px solid var(--ac)}.hl:hover{color:var(--ac)}
 .btn{display:inline-block;padding:14px 28px;border-radius:99px;font-weight:700;font-size:16px;transition:transform .2s}
 .btn:hover{transform:translateY(-2px)}
+dialog.ct{border:1px solid var(--line);background:var(--bg2);color:var(--fg);padding:30px 28px 26px;width:min(560px,calc(100vw - 32px));max-width:none;border-radius:0}
+dialog.ct::backdrop{background:#000b;backdrop-filter:blur(4px)}
+.ct h3{font-family:Smiley;font-weight:400;font-size:30px;margin:0}.ct>p{color:var(--mute);font-size:14.5px;margin:8px 0 0}
+.ct .x{position:absolute;right:12px;top:8px;background:none;border:0;color:var(--mute);font-size:28px;line-height:1;cursor:pointer;padding:6px}.ct .x:hover{color:var(--fg)}
+.ct .qr{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.ct .qr>div{border:1px solid var(--line);padding:16px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ct .qr img{width:100%;max-width:190px;height:190px;object-fit:contain;background:#fff;display:block}
+.ct .qr b{font-size:16px}.ct .qr span{color:var(--mute);font-size:12.5px}.ct .qr a{color:var(--ac);font-size:13.5px}
+@media(max-width:480px){.ct .qr{grid-template-columns:1fr}}
 .btn.p{background:var(--ac);color:#07090a}.btn.g{border:1px solid #ffffff44;color:var(--fg);backdrop-filter:blur(6px)}
 /* corner brackets motif */
 .br{position:relative}
@@ -220,7 +229,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mute);fo
       <div class="mono ac" style="margin-bottom:18px"><x-e>Gapnil inference engine · Cheaper · Faster · Truer</x-e><x-z>Gapnil 推理引擎 · 更省 · 更快 · 更真</x-z></div>
       <h1><x-e>The inference engine<br>that speeds itself up</x-e><x-z>会自己变快的<br>推理引擎</x-z></h1>
       <p><x-e>Gapnil runs a 33-billion-parameter video model on 8 consumer GPUs and delivers a clip in about 5 seconds, faster than it plays back, for ¥0.02–0.03 a clip. AgentV uses it to shoot films inside real 3D spaces.</x-e><x-z>Gapnil 让 330 亿参数的视频模型在 8 张消费级显卡上约 5 秒出片，生成比播放还快，一条只要两三分钱。AgentV 用它在真实的 3D 空间里拍电影。</x-z></p>
-      <a class="btn p" href="#engine"><x-e>Why it is this fast</x-e><x-z>它为什么这么快</x-z></a> <a class="btn g" href="https://poping.art/agentv"><x-e>Try AgentV</x-e><x-z>体验 AgentV</x-z></a> <a class="btn g" href="https://zerogap.cn/"><x-e>Try Gapnil</x-e><x-z>体验 Gapnil</x-z></a>
+      <a class="btn p" href="#engine"><x-e>Why it is this fast</x-e><x-z>它为什么这么快</x-z></a> <a class="btn g" href="#contact" data-ct><x-e>Try AgentV</x-e><x-z>体验 AgentV</x-z></a> <a class="btn g" href="#contact" data-ct><x-e>Try Gapnil</x-e><x-z>体验 Gapnil</x-z></a>
       <br><a class="hl" id="lgh" href="?lang=en"><x-e>切换到中文版 →</x-e><x-z>Switch to English →</x-z></a>
     </div>
     <div class="race br" id="race">
@@ -468,6 +477,16 @@ footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mute);fo
   <x-e>AgentV · a Gapnil brand · 北京零隙智能科技有限公司</x-e><x-z>AgentV · Gapnil 旗下品牌 · 北京零隙智能科技有限公司</x-z>
 </div></footer>
 
+<dialog class="ct" id="ct" aria-labelledby="ctt">
+  <button class="x" id="ctx" aria-label="Close">×</button>
+  <h3 id="ctt"><x-e>Get in touch</x-e><x-z>联系我们</x-z></h3>
+  <p><x-e>To try AgentV or Gapnil, reach us on WeChat or Feishu and we will set you up.</x-e><x-z>想体验 AgentV 或 Gapnil，加微信或飞书联系我们，我们来帮你开通。</x-z></p>
+  <div class="qr">
+    <div><b><x-e>WeChat</x-e><x-z>微信</x-z></b><img src="assets/contact-wechat.png" loading="lazy" alt="WeChat contact QR code"><span><x-e>Scan with WeChat, or long-press the image inside WeChat</x-e><x-z>微信扫一扫，或在微信里长按识别</x-z></span></div>
+    <div><b><x-e>Feishu</x-e><x-z>飞书</x-z></b><img src="assets/contact-feishu.png" loading="lazy" alt="Feishu contact QR code"><a href="https://www.feishu.cn/invitation/page/add_contact/?token=ee6v657d-5dde-40a6-8e20-6a61b3cf5b35&amp;unique_id=zNQHCLW8co9zoshT39cY6A==" target="_blank" rel="noopener"><x-e>Open in Feishu →</x-e><x-z>在飞书中添加 →</x-z></a></div>
+  </div>
+</dialog>
+
 <script>
 const ZH=!document.documentElement.classList.contains('en'),L=(e,z)=>ZH?z:e,tx=el=>(el.querySelector(ZH?'x-z':'x-e')||el).textContent;
 if(!ZH)document.title='Gapnil × AgentV · The inference engine that speeds itself up';
@@ -511,6 +530,8 @@ $('sr').onclick=()=>{set(0,true);auto=true;play()};
 set(rm?V.length-1:0,true);
 if(!rm)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){auto=true;play();o.disconnect()}},{threshold:.5}).observe($('pipe'))})();
 $("cp").onclick=()=>{const t=$("cmd").textContent,b=$("cp");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>b.textContent=L("Copied","已复制"),()=>{const r=document.createRange();r.selectNode($("cmd"));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent=L("Selected","已选中")});setTimeout(()=>b.textContent=L("Copy","复制"),1600)};
+// contact dialog
+(function(){const d=$('ct');document.querySelectorAll('[data-ct]').forEach(a=>a.addEventListener('click',e=>{if(!d.showModal)return;e.preventDefault();d.showModal()}));$('ctx').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})})();
 // benchmark bars, RSI loop
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){document.querySelectorAll('#bm i').forEach(i=>i.style.width=i.dataset.w+'%');o.disconnect()}},{threshold:.3}).observe($('bm'));
 (function(){const T=ZH?['优化开始前，先把“什么算改好了”拆成可以逐条判定的条件，审定后本轮不变。','智能体在独立工作区里，依据性能剖析结果自主选择优化方向并修改代码。','评审与提出优化的智能体分开运行，逐条核验：数值对齐、画质不退化、输出完整、运行稳定，最后才看速度。','通过的代码和经验报告成为下一轮的起点；被退回的条件和证据同样留档。','人工评审放在发布之前，不参与优化反馈，防止系统“为分数而优化”。']:['Before any optimization starts, “what counts as better” is broken into conditions that can be judged one by one. Once approved, they stay fixed for the round.','In an isolated workspace, agents choose what to optimize from profiling results and change the code themselves.','The reviewer runs separately from the agent that proposed the change and checks each condition: numerical alignment, no loss of quality, complete output, stable runs, and only then speed.','Passing code and the round report become the starting point of the next round. Failed conditions and their evidence are archived too.','Human review sits before release and stays out of the optimization feedback, so the system cannot learn to optimize for the score.'],
