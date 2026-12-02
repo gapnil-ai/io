@@ -189,13 +189,6 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
 @media(max-width:800px){.loop{grid-template-columns:1fr 1fr}}
 .ld{color:#c9d2cc;font-size:17px;min-height:58px;margin:22px 0 0;max-width:720px}
 .pull{font-family:Smiley;font-size:clamp(30px,4.6vw,58px);line-height:1.2;margin:70px 0 0}
-.rej{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
-@media(max-width:700px){.rej{grid-template-columns:1fr}}
-.rej div{border:1px solid var(--line);padding:22px 20px 26px;position:relative;overflow:hidden}
-.rej b{font-family:Smiley;font-weight:400;font-size:22px;display:block}.rej span{color:var(--mute);font-size:14.5px}
-.rej i{position:absolute;right:14px;bottom:10px;font-style:normal;font-family:Smiley;font-size:22px;color:#ff5d5d;border:2px solid #ff5d5d;padding:0 10px;transform:rotate(-8deg) scale(2.4);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
-.rej.go i{transform:rotate(-8deg) scale(1);opacity:1}
-.rej.go div:nth-child(2) i{transition-delay:.25s}.rej.go div:nth-child(3) i{transition-delay:.5s}.rej.go div:nth-child(4) i{transition-delay:.75s}
 .st3.q b{font-size:clamp(48px,7.5vw,96px)}.st3.q div{padding-right:20px}
 .fq{margin:40px 0 0;padding:0 0 0 28px;border-left:2px solid var(--ac);max-width:860px}
 .fq p{font-family:Smiley;font-size:clamp(22px,2.9vw,34px);line-height:1.5;margin:0 0 .7em}
@@ -321,14 +314,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mute);fo
   </div>
   <p class="ld rv" id="ld"><x-e>Before any optimization starts, “what counts as better” is broken into conditions that can be judged one by one. Once approved, they stay fixed for the round.</x-e><x-z>优化开始前，先把“什么算改好了”拆成可以逐条判定的条件，审定后本轮不变。</x-z></p>
   <p class="pull rv"><x-e>Agents may change the code,<br>but not <span class="ac">“what counts as better”</span>.</x-e><x-z>智能体可以改代码，<br>但不能改<span class="ac">“什么算改好了”</span>。</x-z></p>
-  <h3 class="rv" style="font-size:34px;margin-top:80px"><x-e>Faster but wrong never ships</x-e><x-z>更快但不对的，一条都不留</x-z></h3>
-  <div class="rej rv" id="rej">
-    <div><b><x-e>A fused operator, 7× faster</x-e><x-z>快 7 倍的融合算子</x-z></b><span><x-e>Audio similarity to the reference was only 0.859</x-e><x-z>音频与参考的相似度只有 0.859</x-z></span><i><x-e>Rejected</x-e><x-z>退回</x-z></i></div>
-    <div><b><x-e>A compiled decoder</x-e><x-z>编译版解码器</x-z></b><span><x-e>Produced 148 frames instead of 124</x-e><x-z>输出 148 帧，应为 124 帧</x-z></span><i><x-e>Rejected</x-e><x-z>退回</x-z></i></div>
-    <div><b><x-e>A keep-in-memory scheme</x-e><x-z>常驻显存方案</x-z></b><span><x-e>Ran out of GPU memory on the second request</x-e><x-z>第二个请求显存溢出</x-z></span><i><x-e>Rejected</x-e><x-z>退回</x-z></i></div>
-    <div><b><x-e>An 8-step acceleration LoRA</x-e><x-z>8 步加速 LoRA</x-z></b><span><x-e>The patch-FID quality metric rose to 31–48</x-e><x-z>画质指标 patch-FID 高达 31–48</x-z></span><i><x-e>Rejected</x-e><x-z>退回</x-z></i></div>
-  </div>
-  <p class="note rv"><x-e>Judged on speed alone, each of these would have counted as “better”. The failed conditions and evidence are archived too, so later rounds do not retry the same dead ends.</x-e><x-z>如果只看速度，它们都会被当成“更好”的版本。被退回的条件和证据同样留档，后面的轮次不会在同一条路上反复试错。</x-z></p>
   <div class="st3 q rv">
     <div><b class="num">8.8<i class="sm">×10⁻⁷</i></b><span><x-e>Maximum numerical deviation from the official implementation, first 4 Transformer blocks</x-e><x-z>与官方实现的最大数值偏差，前 4 个 Transformer 块</x-z></span></div>
     <div><b class="num">0.95</b><span><x-e>Motion retention after fixing quantization scaling and adding correction (was 0.55)</x-e><x-z>运动保留，修复量化缩放并加入校正后（原为 0.55）</x-z></span></div>
@@ -527,9 +512,8 @@ $('sr').onclick=()=>{set(0,true);auto=true;play()};
 set(rm?V.length-1:0,true);
 if(!rm)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){auto=true;play();o.disconnect()}},{threshold:.5}).observe($('pipe'))})();
 $("cp").onclick=()=>{const t=$("cmd").textContent,b=$("cp");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>b.textContent=L("Copied","已复制"),()=>{const r=document.createRange();r.selectNode($("cmd"));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent=L("Selected","已选中")});setTimeout(()=>b.textContent=L("Copy","复制"),1600)};
-// benchmark bars, rejected stamps, RSI loop
+// benchmark bars, RSI loop
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){document.querySelectorAll('#bm i').forEach(i=>i.style.width=i.dataset.w+'%');o.disconnect()}},{threshold:.3}).observe($('bm'));
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('rej').classList.add('go');o.disconnect()}},{threshold:.4}).observe($('rej'));
 (function(){const T=ZH?['优化开始前，先把“什么算改好了”拆成可以逐条判定的条件，审定后本轮不变。','智能体在独立工作区里，依据性能剖析结果自主选择优化方向并修改代码。','评审与提出优化的智能体分开运行，逐条核验：数值对齐、画质不退化、输出完整、运行稳定，最后才看速度。','通过的代码和经验报告成为下一轮的起点；被退回的条件和证据同样留档。','人工评审放在发布之前，不参与优化反馈，防止系统“为分数而优化”。']:['Before any optimization starts, “what counts as better” is broken into conditions that can be judged one by one. Once approved, they stay fixed for the round.','In an isolated workspace, agents choose what to optimize from profiling results and change the code themselves.','The reviewer runs separately from the agent that proposed the change and checks each condition: numerical alignment, no loss of quality, complete output, stable runs, and only then speed.','Passing code and the round report become the starting point of the next round. Failed conditions and their evidence are archived too.','Human review sits before release and stays out of the optimization feedback, so the system cannot learn to optimize for the score.'],
 ns=[...$('loop').children];let i=0,tm;function go(k){i=k;ns.forEach((n,j)=>n.classList.toggle('on',j===k));$('ld').textContent=T[k];clearTimeout(tm);if(!rm)tm=setTimeout(()=>go((k+1)%5),3200)}
 ns.forEach((n,k)=>n.onclick=()=>go(k));go(0)})();
