@@ -5,7 +5,6 @@
 <p align="center"><b>330 亿参数的视频模型 · 8 张消费级显卡 · 约 5 秒出片</b></p>
 
 <p align="center">
-  <a href="https://poping.art/agentv"><img src="https://img.shields.io/badge/Try-poping.art%2Fagentv-22d3ee?style=for-the-badge" height="28" alt="Try AgentV"></a>
   <a href="https://gapnil-ai.github.io/io/"><img src="https://img.shields.io/badge/Website-GitHub_Pages-3b82f6?style=for-the-badge" height="28" alt="Website"></a>
   <a href="https://zerogap.cn/"><img src="https://img.shields.io/badge/API-zerogap.cn-b4ff4a?style=for-the-badge" height="28" alt="Gapnil API"></a>
   <img src="https://img.shields.io/badge/Gapnil-旗下品牌-a78bfa?style=for-the-badge" height="28" alt="Gapnil 旗下品牌">
@@ -92,7 +91,7 @@ AgentV 是跑在 Gapnil 上的导演台。引擎快了，才敢让你先搭出�
 
 ### 三步，从一句话到电影级画面
 
-<a href="https://poping.art/agentv"><img src="agentv/shot-9.jpg" width="100%" alt="对话搭建的 3D 空间，换机位时陈设不变"></a>
+<img src="agentv/shot-9.jpg" width="100%" alt="对话搭建的 3D 空间，换机位时陈设不变">
 
 1. **对话模拟世界**：用自然语言描述场景，搭出一个可以走进去的 3D 空间。
 2. **设计运镜**：摆机位、调焦距、定路径，白模里先定方向，满意了再出图。
@@ -100,9 +99,9 @@ AgentV 是跑在 Gapnil 上的导演台。引擎快了，才敢让你先搭出�
 
 ### 一次设定，全剧不跑偏
 
-<a href="https://poping.art/agentv"><img src="agentv/echo-breakdown.jpg" width="100%" alt="一个角色的整套资产包"></a>
+<img src="agentv/echo-breakdown.jpg" width="100%" alt="一个角色的整套资产包">
 
-<a href="https://poping.art/agentv"><img src="agentv/echo-expressions.jpg" width="100%" alt="同一张脸的六种情绪"></a>
+<img src="agentv/echo-expressions.jpg" width="100%" alt="同一张脸的六种情绪">
 
 ## Gapnil Token 平台：同一台引擎，也开放给你的代码
 
